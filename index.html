@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Gym Log</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+
+        <header class="app-header">
+            <div>
+                <h1>GYM LOG</h1>
+                <p>Your personal workout tracker</p>
+            </div>
+            <span class="header-icon">💪</span>
+        </header>
+
+        <section class="workout-section">
+            <div class="section-heading">
+                <h2>Workout Entries</h2>
+                <button id="addWorkoutBtn" class="add-btn">
+                    + Add Workout
+                </button>
+            </div>
+
+            <div id="workoutList"></div>
+
+            <p id="emptyMessage" class="empty-message">
+                No workouts yet. Click + Add Workout to begin.
+            </p>
+        </section>
+
+        <footer>
+            <p>GYM LOG · Keep showing up.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
