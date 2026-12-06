@@ -30,6 +30,7 @@ function createWorkout() {
         expanded: true,
         exercises: Array.from({ length: 15 }, () => ({
             exercise: "",
+            sets: "",
             reps: "",
             weight: ""
         }))
@@ -62,10 +63,6 @@ function renderWorkouts() {
         );
 
         toggle.type = "button";
-        toggle.setAttribute(
-            "aria-label",
-            workout.expanded ? "Collapse workout" : "Expand workout"
-        );
 
         toggle.addEventListener("click", () => {
             workout.expanded = !workout.expanded;
@@ -118,7 +115,8 @@ function renderWorkouts() {
 
             heading.append(
                 createElement("span", "", "Exercise"),
-                createElement("span", "", "Repetition"),
+                createElement("span", "", "Sets"),
+                createElement("span", "", "Reps"),
                 createElement("span", "", "Weight (kg)")
             );
 
@@ -131,6 +129,12 @@ function renderWorkouts() {
                 exerciseInput.type = "text";
                 exerciseInput.placeholder = "Exercise";
                 exerciseInput.value = exercise.exercise;
+
+                const setsInput = createElement("input");
+                setsInput.type = "number";
+                setsInput.min = "0";
+                setsInput.placeholder = "Sets";
+                setsInput.value = exercise.sets ?? "";
 
                 const repsInput = createElement("input");
                 repsInput.type = "number";
@@ -150,6 +154,11 @@ function renderWorkouts() {
                     saveWorkouts();
                 });
 
+                setsInput.addEventListener("input", () => {
+                    workout.exercises[index].sets = setsInput.value;
+                    saveWorkouts();
+                });
+
                 repsInput.addEventListener("input", () => {
                     workout.exercises[index].reps = repsInput.value;
                     saveWorkouts();
@@ -160,7 +169,13 @@ function renderWorkouts() {
                     saveWorkouts();
                 });
 
-                row.append(exerciseInput, repsInput, weightInput);
+                row.append(
+                    exerciseInput,
+                    setsInput,
+                    repsInput,
+                    weightInput
+                );
+
                 table.appendChild(row);
             });
 

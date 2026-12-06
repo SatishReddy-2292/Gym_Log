@@ -135,10 +135,11 @@ button {
 
 .table-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 85px 100px;
+    grid-template-columns: minmax(0, 1fr) 65px 75px 85px;
     gap: 8px;
     align-items: center;
     margin-bottom: 8px;
+    min-width: 0;
 }
 
 .table-heading {
@@ -147,6 +148,7 @@ button {
     color: #6b7280;
     padding-bottom: 8px;
     border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
 }
 
 .table-row input {
@@ -200,7 +202,16 @@ footer {
     }
 
     .table-row {
-        grid-template-columns: minmax(0, 1fr) 65px 75px;
+        grid-template-columns: minmax(0, 1fr) 48px 55px 65px;
         gap: 5px;
+    }
+
+    .table-row input {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .table-heading {
+        font-size: 10px;
     }
 }
